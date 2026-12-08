@@ -21,3 +21,7 @@ updates:
       day: saturday
     open-pull-requests-limit: 1
     rebase-strategy: auto
+    groups:
+      github-actions:
+        patterns:
+          - "*"
