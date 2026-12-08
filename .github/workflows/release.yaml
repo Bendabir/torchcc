@@ -66,7 +66,7 @@ jobs:
           df -h /
       # Nix only provides the CUDA toolkit. Python, PyTorch and NVIDIA libs come from PyPI.
       - name: setup-nix
-        uses: cachix/install-nix-action@91f6a0f59e94dfb2cfed0f4000f36a68ead1d20c # v31.11.4
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
         with:
           # Prebuilt glibc 2.28 of the manylinux toolchain (see flake.nix)
           extra_nix_config: |
