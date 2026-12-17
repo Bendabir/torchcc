@@ -9,7 +9,7 @@ export LD_LIBRARY_PATH := trim_start_match(trim_end_match(env('NIX_LD_LIBRARY_PA
 export UV_NO_SYNC := "1"
 
 # CUDA version to develop and build against (see `flake.nix` and `pyproject.toml`)
-cuda126 := "cu126"
+cu126 := "cu126"
 
 # Display the list of available recipes.
 [private]
@@ -20,7 +20,7 @@ alias help := default
 
 # Create the virtual env for a CUDA version and install the git hooks.
 [group('setup')]
-init CUDA=cuda126:
+init CUDA=cu126:
     nix develop .#{{ CUDA }} -c uv sync --group build --group {{ CUDA }}
     uv run prek install
 
@@ -36,7 +36,7 @@ clean:
 
 # Build a wheel for a CUDA version (as CI does). Honors TORCH_CUDA_ARCH_LIST, MAX_JOBS and DEBUG_MODE.
 [group('build')]
-build CUDA=cuda126:
+build CUDA=cu126:
     UV_PROJECT_ENVIRONMENT=.build nix develop .#{{ CUDA }} -c uv sync --no-default-groups --group dev --group build --group {{ CUDA }} --no-install-project
     nix develop .#{{ CUDA }} -c uv build --wheel --no-build-isolation --no-config --python .build/bin/python
 
@@ -96,5 +96,5 @@ agent-hooks:
 # Rebuild the extension after a change in csrc or include. Quiet unless it fails.
 [group('agent')]
 [private]
-agent-rebuild CUDA=cuda126:
+agent-rebuild CUDA=cu126:
     @nix develop .#{{ CUDA }} -c uv sync --quiet --group build --group {{ CUDA }} --reinstall-package torchcc
