@@ -46,6 +46,12 @@ jobs:
           - { cuda-version: cu134, python-version: "3.13" }
           - { cuda-version: cu134, python-version: "3.14" }
           - { cuda-version: cu134, python-version: "3.15" }
+          # CUDA 13.5 (3.11 to 3.15)
+          - { cuda-version: cu135, python-version: "3.11" }
+          - { cuda-version: cu135, python-version: "3.12" }
+          - { cuda-version: cu135, python-version: "3.13" }
+          - { cuda-version: cu135, python-version: "3.14" }
+          - { cuda-version: cu135, python-version: "3.15" }
     steps:
       - name: sync-code
         uses: actions/checkout@v7
