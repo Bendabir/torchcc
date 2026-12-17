@@ -120,6 +120,21 @@ CUDA_ARCHS: Final[dict[tuple[int, int], list[str]]] = {
         "12.0",
         "12.1+PTX",
     ],
+    (13, 5): [
+        "7.5",
+        "8.0",
+        "8.6",
+        "8.7",
+        "8.9",
+        "9.0a",
+        "9.0",
+        "10.0",
+        "10.3",
+        "10.7",
+        "11.0",
+        "12.0",
+        "12.1+PTX",
+    ],
 }
 
 if TORCH_CUDA_ARCH_LIST not in os.environ:

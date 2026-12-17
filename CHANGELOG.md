@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-17
+
+### Added
+
+- Support PyTorch 2.16.
+- Build wheels for CUDA 13.5.
+
 ## [0.2.1] - 2026-11-16
 
 ### Fixed
@@ -57,7 +64,8 @@ The different improvements applied to 2D CCL represent a 2x to 4x improvements c
 - Support 2D CCL (8-connectivity) on CUDA (using BUF algorithm).
 - Support 2D and 3D CCL on CPU through third-party libraries (all connectivities).
 
-[Unreleased]: https://github.com/bendabir/torchcc/compare/0.2.1...main
+[Unreleased]: https://github.com/bendabir/torchcc/compare/0.2.2...main
+[0.2.2]: https://github.com/bendabir/torchcc/compare/0.2.1...0.2.2
 [0.2.1]: https://github.com/bendabir/torchcc/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/bendabir/torchcc/compare/0.1.0...0.2.0
 [0.1.0]: https://github.com/bendabir/torchcc/tree/0.1.0
