@@ -42,6 +42,7 @@ cu128 = ["torch>=2.10,<2.12", "nvidia-cuda-runtime-cu12==12.8.*"]
 cu130 = ["torch>=2.10,<2.15", "nvidia-cuda-runtime==13.0.*"]
 cu132 = ["torch>=2.12,<3", "nvidia-cuda-runtime==13.2.*"]
 cu134 = ["torch>=2.15,<3", "nvidia-cuda-runtime==13.4.*"]
+cu135 = ["torch>=2.16,<3", "nvidia-cuda-runtime==13.5.*"]
 
 [build-system]
 requires = ["setuptools>=77", "ninja>=1.0,<2", "torch>=2.10,<3"]
@@ -64,6 +65,7 @@ conflicts = [
         { group = "cu130" },
         { group = "cu132" },
         { group = "cu134" },
+        { group = "cu135" },
     ],
 ]
 
@@ -78,6 +80,7 @@ torch = [
     { index = "pytorch-cu130", group = "cu130" },
     { index = "pytorch-cu132", group = "cu132" },
     { index = "pytorch-cu134", group = "cu134" },
+    { index = "pytorch-cu135", group = "cu135" },
 ]
 
 [[tool.uv.index]]
@@ -103,6 +106,11 @@ explicit = true
 [[tool.uv.index]]
 name = "pytorch-cu134"
 url = "https://download.pytorch.org/whl/cu134"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu135"
+url = "https://download.pytorch.org/whl/cu135"
 explicit = true
 
 # --- ty ---
