@@ -318,7 +318,25 @@ just init cu126
 
 This runs `nix develop .#cu126 -c uv sync --group build --group cu126` and `uv run prek install`.
 
-The `cuXXX` shells provide a manylinux_2_28 toolchain (AlmaLinux gcc-toolset and glibc 2.28, from [Hugging Face kernels](https://github.com/huggingface/kernels)) supported by the CUDA version. CI uses the same shells, so the wheels run with glibc 2.28 or later, like the PyTorch wheels. Add `https://huggingface.cachix.org` to your Nix substituters to download glibc 2.28 instead of building it.
+The `cuXXX` shells provide a manylinux_2_28 toolchain (AlmaLinux gcc-toolset and glibc 2.28, from [Hugging Face kernels](https://github.com/huggingface/kernels)) supported by the CUDA version. CI uses the same shells, so the wheels run with glibc 2.28 or later, like the PyTorch wheels. Add the Hugging Face cache to your Nix configuration to download glibc 2.28 instead of building it. A flake cannot enable it for you, because Nix ignores substituters from a flake unless you are a trusted user (it prints warnings).
+
+On NixOS (`configuration.nix`) :
+
+```nix
+nix.settings = {
+  extra-substituters = [ "https://huggingface.cachix.org" ];
+  extra-trusted-public-keys = [ "huggingface.cachix.org-1:ynTPbLS0W8ofXd9fDjk1KvoFky9K2jhxe6r4nXAkc/o=" ];
+};
+```
+
+On other systems, add the same two lines to `/etc/nix/nix.conf` and restart the Nix daemon :
+
+```text
+extra-substituters = https://huggingface.cachix.org
+extra-trusted-public-keys = huggingface.cachix.org-1:ynTPbLS0W8ofXd9fDjk1KvoFky9K2jhxe6r4nXAkc/o=
+```
+
+Without it, everything still works but the first build is slower.
 
 #### Why `uv` does not sync automatically
 

@@ -10,14 +10,6 @@
     };
   };
 
-  # Prebuilt glibc 2.28
-  nixConfig = {
-    extra-substituters = [ "https://huggingface.cachix.org" ];
-    extra-trusted-public-keys = [
-      "huggingface.cachix.org-1:ynTPbLS0W8ofXd9fDjk1KvoFky9K2jhxe6r4nXAkc/o="
-    ];
-  };
-
   outputs =
     { nixpkgs, kernels, ... }:
     let
