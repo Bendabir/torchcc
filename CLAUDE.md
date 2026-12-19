@@ -4,7 +4,7 @@ CUDA extension for PyTorch. It targets Connected Components algorithms on GPU. C
 
 ## Commands
 
-Use `just` (run `just` to list recipes). Always use the `agent-*` recipes. They give short output and save tokens. Do not use `just lint`, `just check` or `just test`. CUDA recipes take a version, default `cu126` (`cu126`, `cu128`, `cu130`, `cu132`, `cu134`).
+Use `just` (run `just` to list recipes). Always use the `agent-*` recipes. They give short output and save tokens. Do not use `just lint`, `just check` or `just test`. CUDA recipes take a version, default `cu126` (`cu126`, `cu128`, `cu130`, `cu132`, `cu134`, `cu135`).
 
 - `just agent-check [paths]`: format check, lint and type check. It does not modify files. Default paths are `src tests`.
 - `just agent-test [pytest args]`: unit tests, stop at the first failure.

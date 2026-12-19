@@ -10,14 +10,6 @@
     };
   };
 
-  # Prebuilt glibc 2.28
-  nixConfig = {
-    extra-substituters = [ "https://huggingface.cachix.org" ];
-    extra-trusted-public-keys = [
-      "huggingface.cachix.org-1:ynTPbLS0W8ofXd9fDjk1KvoFky9K2jhxe6r4nXAkc/o="
-    ];
-  };
-
   outputs =
     { nixpkgs, kernels, ... }:
     let
@@ -43,6 +35,7 @@
         cu130 = pkgs.cudaPackages_13_0;
         cu132 = pkgs.cudaPackages_13_2;
         cu134 = pkgs.cudaPackages_13_4;
+        cu135 = pkgs.cudaPackages_13_5;
       };
 
       # manylinux_2_28 toolchain from Hugging Face kernels: AlmaLinux 8 gcc-toolset RPMs and glibc 2.28.
@@ -58,6 +51,7 @@
         cu130 = manylinux.gcc14Stdenv;
         cu132 = manylinux.gcc14Stdenv;
         cu134 = manylinux.gcc14Stdenv;
+        cu135 = manylinux.gcc14Stdenv;
       };
 
       # Minimal CUDA_HOME, as expected by torch.utils.cpp_extension
