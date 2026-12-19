@@ -58,6 +58,16 @@ torchcc = ["py.typed", "_cuda.pyi"]
 [tool.uv]
 # Ignore packages published in the last 3 days (supply chain safety)
 exclude-newer = "3 days"
+preview-features = [
+    "audit-command",
+    "build-lazy-imports",
+    "cache-size",
+    "check-command",
+    "detect-module-conflicts",
+    "format-command",
+    "json-output",
+    "malware-check",
+]
 conflicts = [
     [
         { group = "cu126" },
